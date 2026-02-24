@@ -1,12 +1,17 @@
 import 'package:dio/dio.dart';
+import 'package:dio_work/models/jetfavorite.dart';
 import 'package:dio_work/pages/intro_page.dart';
 import 'package:dio_work/utils/loggin_interceptor.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hive_flutter/adapters.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  Hive.registerAdapter(JetFavoriteAdapter());
+  var jetbox = await Hive.openBox<JetFavorite>('Jets');
   setupService();
   runApp(const MyApp());
 }

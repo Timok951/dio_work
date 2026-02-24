@@ -6,7 +6,7 @@ final service = GetIt.instance;
 class JetService {
   Future<List<String>> fetchJets(String model) async{
     try{
-      final response = await service<Dio>().get('/aircraft?manufacturer=&model=${model}');
+      final response = await service<Dio>().get('/aircraft?manufacturer=&model=$model');
 
       final List<dynamic> jets = response.data as List<dynamic>;
 
